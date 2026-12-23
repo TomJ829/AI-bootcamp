@@ -1,13 +1,65 @@
 # AI-bootcamp
 
-AI 부트캠프 실습 자료를 날짜별 폴더로 모아 둔 저장소입니다.
+AI 부트캠프에서 만든 실습 결과물을 날짜별 폴더로 모아 둔 저장소입니다.
 
-| 폴더 | 내용 |
+| 폴더 | 만든 것 | 주요 기술 |
+|---|---|---|
+| [day3](day3/) | 업무 자동화 도구 | Python, openpyxl, pypdf, pdfplumber |
+| [day5/about-me](day5/about-me/) | 자기소개 웹사이트 + 소개 챗봇 | HTML, Supabase, Gemini |
+| [day5/DB](day5/DB/) | 회사 규정 관리 페이지 + 규정 챗봇 | HTML, Supabase, Gemini |
+| [day6](day6/) | 카드뉴스 제작 스킬 `/cardnew` | Claude Code 스킬·서브에이전트, Python |
+
+## day3: 업무 자동화 도구
+
+행사 신청서 취합부터 수료증 발급까지를 메뉴 하나에서 처리하는 Python 도구입니다. 실행 전에 미리보기로 결과를 확인할 수 있습니다.
+
+- 여러 신청서 엑셀을 합쳐 참가자 명단 만들기
+- 수료증 Word·PDF 일괄 생성과 발급대장 작성
+- PDF 장별로 나누기, PDF 표를 엑셀로 옮기기
+- 다운로드 폴더 정리, 사진 이름을 촬영 날짜로 바꾸기
+
+```
+cd day3
+python -m pip install openpyxl pypdf pdfplumber Pillow
+python tool.py
+```
+
+자세한 사용법: [day3/README.md](day3/README.md)
+
+## day5: Supabase 실습
+
+두 결과물 모두 질문과 관련된 내용을 데이터베이스에서 찾아 그 내용을 근거로 답하는 RAG 챗봇을 포함합니다.
+
+### about-me: 자기소개 웹사이트
+
+소개 내용을 데이터베이스에서 불러오는 한 장짜리 웹페이지입니다. 방명록과 소개 챗봇이 있습니다. `day5/about-me/index.html`을 브라우저로 열면 됩니다.
+
+자세한 설명: [day5/about-me/README.md](day5/about-me/README.md)
+
+### DB: 규정 관리와 규정 챗봇
+
+이메일과 비밀번호로 로그인해서 쓰는 페이지입니다. 계정은 Supabase에 미리 등록되어 있어야 합니다.
+
+| 파일 | 역할 |
 |---|---|
-| [day3](day3/) | 업무 자동화 도구: 신청서 취합, 수료증 일괄 생성, PDF 나누기·합치기, PDF 표 → 엑셀, 파일·사진 정리 |
-| [day5](day5/) | Supabase 실습: [about-me](day5/about-me/) 자기소개 웹사이트 + RAG 챗봇, [DB](day5/DB/) 규정 관리 페이지 + 규정 챗봇 |
-| [day6](day6/) | 카드뉴스 제작 스킬 `/cardnew`: 자료조사·팩트체크 서브에이전트로 이미지 8장 생성, 예시 카드뉴스 |
+| [index.html](day5/DB/index.html) | 내 규정을 조회하고 수정하는 페이지 |
+| [chat.html](day5/DB/chat.html) | 인사·보안·행정 규정을 묻는 챗봇. 답변에 근거 규정을 함께 표시 |
+| [ask-rules](day5/DB/supabase/functions/ask-rules/index.ts) | 질문과 비슷한 규정을 찾아 답변을 만드는 Edge Function |
+| [embed-data](day5/DB/supabase/functions/embed-data/index.ts) | 규정 내용을 검색용 임베딩으로 바꿔 저장하는 Edge Function |
 
-각 폴더의 `README.md`에 준비, 실행, 주의 사항이 있습니다.
+## day6: 카드뉴스 제작 스킬
 
-> 실습용 명단과 결과 문서 같은 개인정보 파일은 올리지 않습니다 (각 폴더의 `.gitignore`).
+주제를 주면 자료조사, 문구 작성, 팩트체크를 거쳐 카드뉴스 이미지 8장(1080x1350)을 만드는 Claude Code 스킬입니다. `day6` 폴더에서 Claude Code를 열고 입력합니다.
+
+```
+/cardnew 주제
+```
+
+<img src="day6/reports/cardnew-2026-12-22-2026년-IT-이슈-정리/01.png" width="280" alt="예시 카드뉴스 표지: 2026년 IT 이슈 정리">
+
+예시 전체 보기: [2026년 IT 이슈 정리](day6/reports/cardnew-2026-12-22-2026년-IT-이슈-정리/) · 자세한 사용법: [day6/README.md](day6/README.md)
+
+## 개인정보와 키
+
+- 실습용 명단과 결과 문서 같은 개인정보 파일은 올리지 않습니다.
+- Gemini API 키는 코드에 넣지 않고 Supabase Secrets에 저장합니다. HTML에 있는 Supabase 키는 브라우저 공개용 키입니다.
