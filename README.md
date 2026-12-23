@@ -28,7 +28,7 @@ python tool.py
 
 ## day5: Supabase 실습
 
-두 결과물 모두 질문과 관련된 내용을 데이터베이스에서 찾아 그 내용을 근거로 답하는 RAG 챗봇을 포함합니다.
+두 결과물 모두 질문과 관련된 내용을 데이터베이스에서 찾아 그 내용을 근거로 답하는 RAG 챗봇을 포함합니다. 폴더 소개: [day5/README.md](day5/README.md)
 
 ### about-me: 자기소개 웹사이트
 
@@ -46,6 +46,8 @@ python tool.py
 | [chat.html](day5/DB/chat.html) | 인사·보안·행정 규정을 묻는 챗봇. 답변에 근거 규정을 함께 표시 |
 | [ask-rules](day5/DB/supabase/functions/ask-rules/index.ts) | 질문과 비슷한 규정을 찾아 답변을 만드는 Edge Function |
 | [embed-data](day5/DB/supabase/functions/embed-data/index.ts) | 규정 내용을 검색용 임베딩으로 바꿔 저장하는 Edge Function |
+
+자세한 설명: [day5/DB/README.md](day5/DB/README.md)
 
 ## day6: 카드뉴스 제작 스킬
 
