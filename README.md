@@ -8,6 +8,8 @@ AI 부트캠프에서 만든 실습 결과물을 날짜별 폴더로 모아 둔 
 | [day5/about-me](day5/about-me/) | 자기소개 웹사이트 + 소개 챗봇 | HTML, Supabase, Gemini |
 | [day5/DB](day5/DB/) | 회사 규정 관리 페이지 + 규정 챗봇 | HTML, Supabase, Gemini |
 | [day6](day6/) | 카드뉴스 제작 스킬 `/cardnew` | Claude Code 스킬·서브에이전트, Python |
+| [day7](day7/) | 대구 버스·지하철 도착 알림 챗봇 | JavaScript, Supabase, Gemini, PWA |
+| day8 | day7 결과물 발표 | [발표 자료(PDF)](day7/docs/daegu-arrival-presentation.pdf) |
 | [day9](day9/) | 3D 제품 쇼케이스 | React, Vite, three.js |
 
 ## day3: 업무 자동화 도구
@@ -61,6 +63,22 @@ python tool.py
 <img src="day6/reports/cardnew-2026-12-22-2026년-IT-이슈-정리/01.png" width="280" alt="예시 카드뉴스 표지: 2026년 IT 이슈 정리">
 
 예시 전체 보기: [2026년 IT 이슈 정리](day6/reports/cardnew-2026-12-22-2026년-IT-이슈-정리/) · 자세한 사용법: [day6/README.md](day6/README.md)
+
+## day7: 대구 도착 알림
+
+대구 버스와 지하철이 언제 오는지 알려주고, 도착하기 7·5·3·1분 전에 휴대폰으로 알림을 보내는 챗봇입니다. 채팅으로 묻거나 정류소 목록과 지하철 노선도에서 눌러 고를 수 있습니다.
+
+- 버스는 실시간 정보, 지하철 1~3호선은 공식 시간표 기준
+- 목적지로 가는 버스 찾기, 길찾기와 지도, 환승 알림
+- 웹과 앱(안드로이드, 아이폰 홈 화면)으로 사용
+
+<img src="day7/docs/images/home.png" width="240" alt="대구 도착 알림 첫 화면"> <img src="day7/docs/images/chat.png" width="240" alt="챗봇 화면">
+
+원본 저장소: [daegu-arrival](https://github.com/TomJ829/daegu-arrival) · 자세한 설명과 설치 방법: [day7/README.md](day7/README.md)
+
+## day8: day7 결과물 발표
+
+day7에서 만든 대구 도착 알림 챗봇을 발표했습니다. 발표 자료: [PDF 보기](day7/docs/daegu-arrival-presentation.pdf)
 
 ## day9: 3D 제품 쇼케이스
 
