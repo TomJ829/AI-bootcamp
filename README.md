@@ -8,6 +8,7 @@ AI 부트캠프에서 만든 실습 결과물을 날짜별 폴더로 모아 둔 
 | [day5/about-me](day5/about-me/) | 자기소개 웹사이트 + 소개 챗봇 | HTML, Supabase, Gemini |
 | [day5/DB](day5/DB/) | 회사 규정 관리 페이지 + 규정 챗봇 | HTML, Supabase, Gemini |
 | [day6](day6/) | 카드뉴스 제작 스킬 `/cardnew` | Claude Code 스킬·서브에이전트, Python |
+| [day9](day9/) | 3D 제품 쇼케이스 | React, Vite, three.js |
 
 ## day3: 업무 자동화 도구
 
@@ -60,6 +61,20 @@ python tool.py
 <img src="day6/reports/cardnew-2026-12-22-2026년-IT-이슈-정리/01.png" width="280" alt="예시 카드뉴스 표지: 2026년 IT 이슈 정리">
 
 예시 전체 보기: [2026년 IT 이슈 정리](day6/reports/cardnew-2026-12-22-2026년-IT-이슈-정리/) · 자세한 사용법: [day6/README.md](day6/README.md)
+
+## day9: 3D 제품 쇼케이스
+
+유리 진열장에 놓인 신발을 둘러보는 3D 제품 소개 페이지입니다. 스크롤로 섹션을 넘기고, 드래그로 신발을 돌려보고, 색상을 바꿀 수 있습니다. Node.js 22.12 이상이 필요합니다.
+
+```
+cd day9
+npm install
+npm run dev
+```
+
+<img src="day9/docs/screenshot.png" width="480" alt="유리 진열장 안에 놓인 신발이 보이는 첫 화면">
+
+자세한 설명과 3D 모델 출처: [day9/README.md](day9/README.md)
 
 ## 개인정보와 키
 

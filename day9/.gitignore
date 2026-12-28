@@ -1,0 +1,10 @@
+node_modules
+dist
+.vercel
+.env*
+*.log
+
+# 배포에 쓰지 않는 원본 모델 (용량이 커서 제외)
+models/*
+!models/salomon_xt6_sneaker_photo_scan_compressed.glb
+!models/display_case_maya.glb

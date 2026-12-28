@@ -1,0 +1,394 @@
+html {
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  background: #0d0c0b;
+  color: #f7f3ee;
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  word-break: keep-all;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+}
+
+/* 3D 화면 위의 글자. 드래그가 뒤쪽 3D 화면에 닿도록 포인터 이벤트를 통과시킴 */
+.sections {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* 진열장 위에 글자가 겹쳐도 읽히도록 글자 쪽을 어둡게 깔아 줌 */
+.sections::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgb(13 12 11 / 0.92) 12%, rgb(13 12 11 / 0) 46%);
+  content: '';
+}
+
+/* --offset: 섹션의 세로 위치 (0 = 화면 안, -1 = 위, 1 = 아래) */
+.section {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 8%;
+  transform: translateY(calc(var(--offset) * 100%));
+}
+
+/* 움직이는 제품과 겹칠 때 읽기 어렵지 않도록 화면에서 멀어지면 흐려짐 */
+.section-content {
+  width: 40%;
+  max-width: 440px;
+  opacity: calc(1 - max(var(--offset), -1 * var(--offset)) * 3);
+}
+
+/* 제품이 가운데 있는 섹션은 겹치지 않게 문구 폭을 줄임 */
+.section-narrow .section-content {
+  width: 26%;
+  min-width: 280px;
+}
+
+.section h1,
+.section h2 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  text-wrap: balance;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.section p {
+  margin: 0;
+  color: #cfc7be;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.6;
+}
+
+/* 세로 화면: 제품은 위, 문구는 왼쪽 아래 */
+@media (max-aspect-ratio: 1/1) {
+  .sections::before {
+    background: linear-gradient(to top, rgb(13 12 11 / 0.92) 22%, rgb(13 12 11 / 0) 50%);
+  }
+
+  .section {
+    align-items: flex-end;
+    padding: 0 24px 12svh;
+  }
+
+  .section .section-content {
+    width: 100%;
+  }
+
+  /* 맨 아래 출처 표기와 겹치지 않게 올림 */
+  #outro {
+    padding-bottom: max(18svh, 144px);
+  }
+}
+
+.color-picker {
+  display: flex;
+  gap: 4px;
+  margin: 20px 0 0 -8px;
+  padding: 0;
+  border: 0;
+  pointer-events: auto;
+}
+
+.swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.swatch-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+/* 검은색 버튼이 어두운 배경에 묻히지 않도록 테두리 표시 */
+.swatch-dot {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45);
+}
+
+.swatch input:checked + .swatch-dot {
+  box-shadow: 0 0 0 3px #0d0c0b, 0 0 0 5px #ffffff;
+}
+
+.swatch input:focus-visible + .swatch-dot {
+  outline: 2px solid #7cb0ff;
+  outline-offset: 7px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.loading {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 160px;
+  text-align: center;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.loading p {
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+
+.loading-percent {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.loading-track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #3a3632;
+}
+
+.loading-bar {
+  height: 100%;
+  background: #f7f3ee;
+  transform-origin: left;
+}
+
+.credit {
+  pointer-events: auto;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 10px 24px 14px;
+  background: rgb(13 12 11 / 0.72);
+  color: #c4bcb3;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.credit a {
+  color: inherit;
+}
+
+.dots {
+  position: fixed;
+  top: 50%;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-50%);
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* 어두운 테두리: 점이 제품 위에 겹쳐도 구분되게 함 */
+.dot::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: #a79f96;
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 0.6);
+  content: '';
+  transition:
+    height 0.3s ease,
+    background 0.3s ease;
+}
+
+.dot:hover::before {
+  background: #ffffff;
+}
+
+.dot[aria-current]::before {
+  height: 22px;
+  background: #ffffff;
+}
+
+.dot:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid #7cb0ff;
+  outline-offset: -2px;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .dots {
+    top: 36%;
+    right: 0;
+  }
+}
+
+/* 핫스팟. 마우스 인식은 3D 레이캐스팅이 맡으므로 HTML은 포인터를 통과시킴 */
+.hotspot-anchor,
+.hotspot-anchor * {
+  pointer-events: none;
+}
+
+.hotspot {
+  position: absolute;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s;
+}
+
+.hotspot[data-visible='true'] {
+  visibility: visible;
+  opacity: 1;
+}
+
+.hotspot-dot,
+.hotspot-ripple {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+/* 흰 신발 위에서도 보이도록 어두운 테두리를 함께 사용 */
+.hotspot-dot {
+  padding: 0;
+  border: 0;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1.5px rgb(0 0 0 / 0.55),
+    0 0 0 6px rgb(255 255 255 / 0.55),
+    0 2px 10px 5px rgb(0 0 0 / 0.22);
+  transition: transform 0.2s ease;
+}
+
+.hotspot[data-open='true'] .hotspot-dot {
+  transform: scale(1.25);
+}
+
+.hotspot-dot:focus-visible {
+  outline: 2px solid #7cb0ff;
+  outline-offset: 7px;
+}
+
+/* 물결: 원이 퍼지며 사라지고, 마우스가 떠나면 남은 물결이 서서히 옅어짐 */
+.hotspot-ripple {
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s;
+}
+
+.hotspot[data-open='true'] .hotspot-ripple {
+  visibility: inherit;
+  opacity: 1;
+  transition-duration: 0.1s;
+}
+
+.hotspot-tooltip {
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  width: var(--tooltip-width, 240px);
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgb(0 0 0 / 0.72);
+  color: #ffffff;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.96);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0.18s;
+}
+
+.hotspot[data-side='right'] .hotspot-tooltip {
+  left: 28px;
+  transform-origin: left;
+}
+
+.hotspot[data-side='left'] .hotspot-tooltip {
+  right: 28px;
+  transform-origin: right;
+}
+
+.hotspot[data-open='true'] .hotspot-tooltip {
+  visibility: inherit;
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+.hotspot-tooltip strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.hotspot-tooltip p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hotspot-ripple {
+    animation: hotspot-ripple 1.8s ease-out infinite;
+  }
+
+  .hotspot-ripple:nth-of-type(2) {
+    animation-delay: -1.2s;
+  }
+
+  .hotspot-ripple:nth-of-type(3) {
+    animation-delay: -0.6s;
+  }
+}
+
+@keyframes hotspot-ripple {
+  from {
+    transform: scale(1);
+    border-color: rgb(255 255 255 / 1);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4);
+  }
+
+  to {
+    transform: scale(4.2);
+    border-color: rgb(255 255 255 / 0);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0);
+  }
+}
