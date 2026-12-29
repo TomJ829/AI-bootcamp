@@ -11,6 +11,7 @@ AI 부트캠프에서 만든 실습 결과물을 날짜별 폴더로 모아 둔 
 | [day7](day7/) | 대구 버스·지하철 도착 알림 챗봇 | JavaScript, Supabase, Gemini, PWA |
 | day8 | day7 결과물 발표 | [발표 자료(PDF)](day7/docs/daegu-arrival-presentation.pdf) |
 | [day9](day9/) | 3D 제품 쇼케이스 | React, Vite, three.js |
+| [day10](day10/) | 대한민국 실시간 관제 시스템 | React, Vite, three.js, 공공데이터 API, Vercel |
 
 ## day3: 업무 자동화 도구
 
@@ -93,6 +94,24 @@ npm run dev
 <img src="day9/docs/screenshot.png" width="480" alt="유리 진열장 안에 놓인 신발이 보이는 첫 화면">
 
 자세한 설명과 3D 모델 출처: [day9/README.md](day9/README.md)
+
+## day10: 대한민국 실시간 관제 시스템
+
+지구본에서 한반도, 대구까지 카메라가 이어서 날아가며 공공데이터를 3D 지도 위에 보여 주는 관제 화면입니다. 완성된 페이지: https://korea-monitoring-system.vercel.app
+
+- 17개 시도의 실시간 미세먼지를 색과 숫자로 표시
+- 대구 전체의 지형, 건물 약 29만 채, 지하철 1~3호선을 3D로 표시
+- 구를 클릭하면 연도별 인구 추이를 그래프로 표시
+
+```
+cd day10
+npm install
+npm run dev
+```
+
+<img src="day10/docs/korea.jpg" width="400" alt="시도별 미세먼지를 표시한 한반도 모형"> <img src="day10/docs/daegu.jpg" width="400" alt="대구 지형과 건물, 지하철 노선">
+
+원본 저장소: [korea-monitoring-system](https://github.com/TomJ829/korea-monitoring-system) · 인증키 설정과 데이터 출처: [day10/README.md](day10/README.md)
 
 ## 개인정보와 키
 

@@ -1,0 +1,18 @@
+{
+  "image": "daegu-terrain.png",
+  "width": 1715,
+  "height": 2723,
+  "bounds": {
+    "west": 128.34,
+    "south": 35.6,
+    "east": 128.91,
+    "north": 36.335
+  },
+  "projection": "EPSG:4326 (lon/lat linear), pixel centers at bounds, row 0 = north",
+  "encoding": "terrarium",
+  "decode": "R*256 + G + B/256 - 32768 (m)",
+  "minElevation": 0.2,
+  "maxElevation": 1179.5,
+  "note": "isolated source spikes replaced by local median",
+  "attribution": "AWS Terrain Tiles (Terrarium, Mapzen/Tilezen)"
+}
